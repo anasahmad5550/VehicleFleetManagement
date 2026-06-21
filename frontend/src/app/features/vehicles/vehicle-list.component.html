@@ -1,0 +1,116 @@
+<div class="page">
+  <header class="page__head">
+    <div>
+      <h1>Fleet Vehicles</h1>
+      <p class="page__sub">{{ totalCount() }} vehicle{{ totalCount() === 1 ? '' : 's' }} in your fleet</p>
+    </div>
+    <button mat-flat-button color="primary" class="add-btn" (click)="openCreate()">
+      <mat-icon>add</mat-icon> Add Vehicle
+    </button>
+  </header>
+
+  <div class="card">
+    <div class="toolbar">
+      <mat-form-field appearance="outline" class="search" subscriptSizing="dynamic">
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput [formControl]="searchControl" placeholder="Search make, model, color or VIN..." />
+        @if (searchControl.value) {
+          <button mat-icon-button matSuffix (click)="clearSearch()"><mat-icon>close</mat-icon></button>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="table-wrap">
+      @if (loading()) { <mat-progress-bar mode="indeterminate"></mat-progress-bar> }
+
+      <table mat-table [dataSource]="vehicles()" matSort (matSortChange)="onSort($event)" class="vehicle-table">
+        <ng-container matColumnDef="vehicle">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header="make">Vehicle</th>
+          <td mat-cell *matCellDef="let v">
+            <div class="vehicle-cell">
+              <div class="vehicle-cell__avatar"><mat-icon>directions_car</mat-icon></div>
+              <div class="vehicle-cell__text">
+                <span class="vehicle-cell__name">{{ v.make }} {{ v.model }}</span>
+                <span class="vehicle-cell__meta">{{ v.vehicleType }}</span>
+              </div>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="year">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header="year">Year</th>
+          <td mat-cell *matCellDef="let v">{{ v.year }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="vehicleType">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header="vehicleType">Type</th>
+          <td mat-cell *matCellDef="let v">{{ v.vehicleType }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="color">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header="color">Color</th>
+          <td mat-cell *matCellDef="let v">
+            <span class="color-cell"><span class="dot" [style.background]="v.color.toLowerCase()"></span>{{ v.color }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="vin">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header="vin">VIN</th>
+          <td mat-cell *matCellDef="let v"><code>{{ v.vin }}</code></td>
+        </ng-container>
+
+        <ng-container matColumnDef="mileage">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header="mileage">Mileage</th>
+          <td mat-cell *matCellDef="let v">{{ v.mileage | number }} km</td>
+        </ng-container>
+
+        <ng-container matColumnDef="fuelType">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header="fuelType">Fuel</th>
+          <td mat-cell *matCellDef="let v">{{ v.fuelType }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header="status">Status</th>
+          <td mat-cell *matCellDef="let v">
+            <span class="status-pill" [class]="statusClass(v.status)">{{ v.status }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="price">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header="price">Price</th>
+          <td mat-cell *matCellDef="let v" class="price">{{ v.price | currency:'USD' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef class="actions-col">Actions</th>
+          <td mat-cell *matCellDef="let v" class="actions-col">
+            <button mat-icon-button matTooltip="Edit" (click)="openEdit(v)"><mat-icon>edit</mat-icon></button>
+            <button mat-icon-button matTooltip="Delete" color="warn" (click)="confirmDelete(v)"><mat-icon>delete</mat-icon></button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+
+      @if (!loading() && vehicles().length === 0) {
+        <div class="empty">
+          <mat-icon>search_off</mat-icon>
+          <h3>No vehicles found</h3>
+          <p>
+            @if (searchControl.value) { Try a different search term. }
+            @else { Add your first vehicle to get started. }
+          </p>
+        </div>
+      }
+    </div>
+
+    <mat-paginator
+      [length]="totalCount()"
+      [pageSize]="6"
+      [pageSizeOptions]="[6, 12]"
+      (page)="onPage($event)"
+      showFirstLastButtons>
+    </mat-paginator>
+  </div>
+</div>

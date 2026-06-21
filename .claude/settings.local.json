@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import pypdf\")",
+      "Bash(python -c \"import fitz\")",
+      "Bash(pdftotext -v)",
+      "Bash(pdftotext -layout \"C:/Users/ahmad/Downloads/Programming_Test_Fleet_Management.pdf\" -)",
+      "Bash(dotnet --version)",
+      "Bash(ng version *)",
+      "Bash(npm --version)",
+      "Bash(dotnet --list-sdks)",
+      "Bash(sqllocaldb info *)",
+      "Bash(dotnet ef *)"
+    ]
+  }
+}

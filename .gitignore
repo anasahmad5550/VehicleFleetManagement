@@ -1,0 +1,20 @@
+# ---- .NET ----
+bin/
+obj/
+*.user
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+.vs/
+
+# ---- Angular / Node ----
+node_modules/
+frontend/dist/
+frontend/.angular/
+npm-debug.log*
+
+# ---- IDE / OS ----
+.idea/
+*.suo
+.DS_Store
+Thumbs.db
